@@ -1,0 +1,31 @@
+/* Write your CSS here */
+.match-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #0f172a;
+  width: 30%;
+  height: 500px;
+  padding: 20px;
+  color: #ffffff;
+  margin: 10px;
+  border: 0px;
+  border-radius: 10px;
+}
+.match-logo-image {
+  height: 200px;
+  width: 160px;
+}
+.result {
+  text-align: center;
+}
+.title {
+  text-align: center;
+}
+.green {
+  color: #18ed66;
+}
+.red {
+  color: #e31a1a;
+}

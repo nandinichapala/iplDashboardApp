@@ -1,0 +1,29 @@
+/* Write your CSS here */
+.latest-matches-details-container {
+  width: 100%;
+  border-radius: 10px;
+  border: 0px;
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0f172a;
+  color: #ffffff;
+}
+.first-block {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.team-logo {
+  width: 20%;
+}
+.second-block {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+}

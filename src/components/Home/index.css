@@ -1,0 +1,35 @@
+/* Write your CSS here */
+.home-bg {
+  background-image: url('https://assets.ccbp.in/frontend/react-js/ipl-dashboard-lg-bg.png');
+  background-size: cover;
+  width: 100vw;
+  padding: 80px 30px 80px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Bree Serif;
+}
+.logo-title-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+}
+.ipl-logo-image {
+  height: 100px;
+  width: 60px;
+  margin-right: 15px;
+}
+.ipl-heading {
+  color: #ffffff;
+  font-size: 55px;
+  font-weight: 600;
+}
+.teamCard-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+}

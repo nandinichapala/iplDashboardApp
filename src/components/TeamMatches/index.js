@@ -70,13 +70,9 @@ class TeamMatches extends Component {
   }
 
   render() {
-    const {
-      id,
-      teamDetailsList,
-      latestMatchDetails,
-      recentMatches,
-      isLoading,
-    } = this.state
+    const {id, teamDetailsList, latestMatchDetails, recentMatches, isLoading} =
+      this.state
+    console.log(id)
     const {teamBannerUrl} = teamDetailsList
     return (
       <div className={`each-team-container ${id}`}>

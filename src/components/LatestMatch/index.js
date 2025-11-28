@@ -14,6 +14,7 @@ const LatestMatch = props => {
     umpires,
     venue,
   } = latestMatchDetails
+
   return (
     <div className="latest-matches-details-container">
       <div className="first-block">

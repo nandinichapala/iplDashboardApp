@@ -1,11 +1,19 @@
 // Write your code here
 import {Component} from 'react'
+import {Link} from 'react-router-dom'
 import Loader from 'react-loader-spinner'
 
 import 'react-loader-spinner/dist/loader/css/react-spinner-loader.css'
 import LatestMatch from '../LatestMatch'
 import MatchCard from '../MatchCard'
+import PieChart from '../PieChart'
 import './index.css'
+
+const apisStatusList = {
+  initial: 'INITIAL',
+  success: 'SUCCESS',
+  inprogress: 'INPROGRESS',
+}
 
 class TeamMatches extends Component {
   state = {
@@ -14,6 +22,7 @@ class TeamMatches extends Component {
     latestMatchDetails: {},
     recentMatches: [],
     isLoading: true,
+    apisStatus: apisStatusList.initial,
   }
 
   componentDidMount() {
@@ -21,6 +30,7 @@ class TeamMatches extends Component {
   }
 
   getEachTeamDetalils = async () => {
+    this.setState({apisStatus: apisStatusList.inprogress})
     const {match} = this.props
     const {params} = match
     const {id} = params
@@ -32,6 +42,7 @@ class TeamMatches extends Component {
       recentMatches: data.recent_matches,
       teamBannerUrl: data.team_banner_url,
     }
+    
     const updatedLatestMatchDetails = {
       umpires: updatedData.latestMatchDetails.umpires,
       result: updatedData.latestMatchDetails.result,
@@ -65,37 +76,76 @@ class TeamMatches extends Component {
       teamDetailsList: updatedData,
       latestMatchDetails: updatedLatestMatchDetails,
       recentMatches: updatedRecentMatches,
-      isLoading: false,
+      apisStatus: apisStatusList.success,
     })
   }
 
-  render() {
-    const {id, teamDetailsList, latestMatchDetails, recentMatches, isLoading} =
-      this.state
-    console.log(id)
+  getNoOfMatchesCount = value => {
+    const {latestMatchDetails, recentMatches} = this.state
+    const countMatchCount = value === latestMatchDetails.matchStatus ? 1 : 0
+    const result =
+      recentMatches.filter(eachMatch => eachMatch.matchStatus === value)
+        .length + countMatchCount
+    return result
+  }
+
+  getPieChartData = () => [
+    {name: 'Won', value: this.getNoOfMatchesCount('Won')},
+    {name: 'Lost', value: this.getNoOfMatchesCount('Lost')},
+    {name: 'Drawn', value: this.getNoOfMatchesCount('Drawn')},
+  ]
+
+  renderLoadingView = () => (
+    <div testid="loader">
+      <Loader type="Oval" color="#ffffff" height={50} width={50} />
+    </div>
+  )
+
+  renderSuccessView = () => {
+    const {teamDetailsList, latestMatchDetails, recentMatches} = this.state
     const {teamBannerUrl} = teamDetailsList
     return (
+      <div className="team-container">
+        <img
+          src={teamBannerUrl}
+          alt="team banner"
+          className="team-banner-image"
+        />
+        <p className="latest-matches-heading">Latest Matches</p>
+        <LatestMatch latestMatchDetails={latestMatchDetails} />
+        <h1 className="stats-heading">Statistics</h1>
+        <PieChart data={this.getPieChartData()} />
+        <ul className="reactMatches-container">
+          {recentMatches.map(eachMatch => (
+            <MatchCard key={eachMatch.id} matchCardDetails={eachMatch} />
+          ))}
+        </ul>
+        <Link to="/">
+          <button type="button" className="back-button">
+            Back
+          </button>
+        </Link>
+      </div>
+    )
+  }
+
+  renderTeamMatchesView = () => {
+    const {apisStatus} = this.state
+    switch (apisStatus) {
+      case apisStatusList.inprogress:
+        return this.renderLoadingView()
+      case apisStatusList.success:
+        return this.renderSuccessView()
+      default:
+        return null
+    }
+  }
+
+  render() {
+    const {id} = this.state
+    return (
       <div className={`each-team-container ${id}`}>
-        {isLoading ? (
-          <div testid="loader">
-            <Loader type="Oval" color="#ffffff" height={50} width={50} />
-          </div>
-        ) : (
-          <div className="team-container">
-            <img
-              src={teamBannerUrl}
-              alt="team banner"
-              className="team-banner-image"
-            />
-            <p className="latest-matches-heading">Latest Matches</p>
-            <LatestMatch latestMatchDetails={latestMatchDetails} />
-            <ul className="reactMatches-container">
-              {recentMatches.map(eachMatch => (
-                <MatchCard key={eachMatch.id} matchCardDetails={eachMatch} />
-              ))}
-            </ul>
-          </div>
-        )}
+        {this.renderTeamMatchesView()}
       </div>
     )
   }

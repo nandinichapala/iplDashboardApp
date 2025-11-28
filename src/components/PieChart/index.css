@@ -1,0 +1,11 @@
+.pie-chart-container {
+  background-color: #0f172a;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  margin-top: 10px;
+}
+.cells-container {
+  color: #ffffff;
+}

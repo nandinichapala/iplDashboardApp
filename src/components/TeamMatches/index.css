@@ -53,3 +53,21 @@ team-container {
   list-style-type: none;
   padding-left: 0px;
 }
+.back-button {
+  background-color: #0f172a;
+  color: #ffffff;
+  height: 40px;
+  width: 100px;
+  text-align: center;
+  cursor: pointer;
+  outline: none;
+  border: none;
+  border-radius: 8px;
+  font-size: 18px;
+  font-family: Bree Serif;
+  margin-top: 25px;
+}
+.stats-heading {
+  color:#ffffff;
+  font-size: 25px;
+}

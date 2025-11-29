@@ -14,7 +14,7 @@ const PieChart = props => {
   const {data} = props
   return (
     <div className="pie-chart-container">
-      <PieChartComponent width="100%" height={350}>
+      <PieChartComponent width={400} height={400}>
         <Pie
           cx="70%"
           cy="40%"
@@ -23,17 +23,18 @@ const PieChart = props => {
           endAngle={360}
           innerRadius="40%"
           outerRadius="70%"
-          dataKey="count"
+          dataKey="value"
+          label
         >
-          <Cell key="Won" name="Won" fill={colorList[0]} />
-          <Cell key="Lost" name="Lost" fill={colorList[1]} />
-          <Cell key="Drawn" name="Drawn" fill={colorList[2]} />
+          {data.map((entry, index) => (
+            <Cell key={`cell-${index}`} fill={colorList[index]} />
+          ))}
         </Pie>
         <Tooltip />
         <Legend
           iconType="circle"
           layout="vertical"
-          verticalAlign="middle"
+          verticalAlign="bottom"
           align="right"
         />
       </PieChartComponent>

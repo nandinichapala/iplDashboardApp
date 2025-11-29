@@ -5,6 +5,9 @@
   flex-direction: row;
   justify-content: center;
   margin-top: 10px;
+  width:100%;
+  align-items: center;
+
 }
 .cells-container {
   color: #ffffff;

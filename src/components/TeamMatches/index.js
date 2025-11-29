@@ -42,7 +42,7 @@ class TeamMatches extends Component {
       recentMatches: data.recent_matches,
       teamBannerUrl: data.team_banner_url,
     }
-    
+
     const updatedLatestMatchDetails = {
       umpires: updatedData.latestMatchDetails.umpires,
       result: updatedData.latestMatchDetails.result,
@@ -80,20 +80,38 @@ class TeamMatches extends Component {
     })
   }
 
-  getNoOfMatchesCount = value => {
-    const {latestMatchDetails, recentMatches} = this.state
-    const countMatchCount = value === latestMatchDetails.matchStatus ? 1 : 0
-    const result =
-      recentMatches.filter(eachMatch => eachMatch.matchStatus === value)
-        .length + countMatchCount
-    return result
-  }
+  getPieChartData = () => {
+    let won = 0
+    let lost = 0
+    let drawn = 0
 
-  getPieChartData = () => [
-    {name: 'Won', value: this.getNoOfMatchesCount('Won')},
-    {name: 'Lost', value: this.getNoOfMatchesCount('Lost')},
-    {name: 'Drawn', value: this.getNoOfMatchesCount('Drawn')},
-  ]
+    const {latestMatchDetails, recentMatches} = this.state
+    if (typeof latestMatchDetails.matchStatus === 'string') {
+      if (latestMatchDetails.matchStatus === 'Won') {
+        won += 1
+      } else if (latestMatchDetails.matchStatus === 'Lost') {
+        lost += 1
+      } else if (latestMatchDetails.matchStatus === 'Drawn') {
+        drawn += 1
+      }
+    }
+
+    recentMatches.forEach(eachMatch => {
+      if (eachMatch.matchStatus === 'Won') {
+        won += 1
+      } else if (eachMatch.matchStatus === 'Lost') {
+        lost += 1
+      } else if (eachMatch.matchStatus === 'Drawn') {
+        drawn += 1
+      }
+    })
+    const data = [
+      {name: 'Won', value: won},
+      {name: 'Lost', value: lost},
+      {name: 'Drawn', value: drawn},
+    ]
+    return data
+  }
 
   renderLoadingView = () => (
     <div testid="loader">

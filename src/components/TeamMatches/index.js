@@ -4,9 +4,10 @@ import {Link} from 'react-router-dom'
 import Loader from 'react-loader-spinner'
 
 import 'react-loader-spinner/dist/loader/css/react-spinner-loader.css'
+import {PieChart, Pie, Cell, Legend} from 'recharts'
 import LatestMatch from '../LatestMatch'
 import MatchCard from '../MatchCard'
-import PieChart from '../PieChart'
+
 import './index.css'
 
 const apisStatusList = {
@@ -21,7 +22,6 @@ class TeamMatches extends Component {
     teamDetailsList: {},
     latestMatchDetails: {},
     recentMatches: [],
-    isLoading: true,
     apisStatus: apisStatusList.initial,
   }
 
@@ -91,7 +91,7 @@ class TeamMatches extends Component {
         won += 1
       } else if (latestMatchDetails.matchStatus === 'Lost') {
         lost += 1
-      } else if (latestMatchDetails.matchStatus === 'Drawn') {
+      } else {
         drawn += 1
       }
     }
@@ -101,23 +101,56 @@ class TeamMatches extends Component {
         won += 1
       } else if (eachMatch.matchStatus === 'Lost') {
         lost += 1
-      } else if (eachMatch.matchStatus === 'Drawn') {
+      } else {
         drawn += 1
       }
     })
-    const data = [
-      {name: 'Won', value: won},
-      {name: 'Lost', value: lost},
-      {name: 'Drawn', value: drawn},
+    return [
+      {match: 'Won', count: won},
+      {match: 'Lost', count: lost},
+      {match: 'Drawn', count: drawn},
     ]
-    return data
   }
 
   renderLoadingView = () => (
-    <div testid="loader">
+    <div>
       <Loader type="Oval" color="#ffffff" height={50} width={50} />
     </div>
   )
+
+  renderStatisticsView = () => {
+    const data = this.getPieChartData()
+    return (
+      <div className="lastest-match-container">
+        <h1 className="lastest-match-details">Statistics</h1>
+        <div className="summary-card" data-testid="pieChart">
+          <PieChart width={1000} height={300}>
+            <Pie
+              cx="50%"
+              cy="40%"
+              data={data}
+              startAngle={0}
+              endAngle={360}
+              outerRadius="60%"
+              dataKey="count"
+              label
+            >
+              <Cell name="Won" fill="#18ed66" />
+              <Cell name="Lost" fill="#e31a1a" />
+              <Cell name="Draw" fill="#ffffff" />
+            </Pie>
+
+            <Legend
+              iconType="circle"
+              layout="horizontal"
+              verticalAlign="bottom"
+              align="center"
+            />
+          </PieChart>
+        </div>
+      </div>
+    )
+  }
 
   renderSuccessView = () => {
     const {teamDetailsList, latestMatchDetails, recentMatches} = this.state
@@ -131,8 +164,9 @@ class TeamMatches extends Component {
         />
         <p className="latest-matches-heading">Latest Matches</p>
         <LatestMatch latestMatchDetails={latestMatchDetails} />
-        <h1 className="stats-heading">Statistics</h1>
-        <PieChart data={this.getPieChartData()} />
+
+        {this.renderStatisticsView()}
+
         <ul className="reactMatches-container">
           {recentMatches.map(eachMatch => (
             <MatchCard key={eachMatch.id} matchCardDetails={eachMatch} />

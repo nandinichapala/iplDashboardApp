@@ -68,6 +68,24 @@ team-container {
   margin-top: 25px;
 }
 .stats-heading {
-  color:#ffffff;
+  color: #ffffff;
   font-size: 25px;
+}
+.lastest-match-container {
+  display: flex;
+  flex-direction: column;
+}
+.lastest-match-details {
+  color: #ffffff;
+  font-size: 35px;
+}
+.summary-card {
+  height: 400px;
+  width: 100%;
+  background-color: #0f172a;
+  border-radius: 10px;
+  padding: 50px;
+  display:flex;
+  justify-content: center;
+  align-items: center;
 }
